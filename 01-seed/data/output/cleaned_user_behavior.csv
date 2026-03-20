@@ -1,0 +1,14 @@
+user_id,event_type,event_time,session_id,page_url,referrer_url,duration
+1001,click,2024-01-15 09:30:00,sess_001,/home,/google.com,15
+1002,view,2024-01-15 09:31:00,sess_002,/products,/baidu.com,30
+1001,purchase,2024-01-15 09:32:00,sess_001,/checkout,/home,45
+1003,click,2024-01-15 09:33:00,sess_003,/products,/bing.com,20
+1002,click,2024-01-15 09:34:00,sess_002,/product/1,/products,25
+1001,view,2024-01-15 09:35:00,sess_001,/thankyou,/checkout,10
+1003,purchase,2024-01-15 09:37:00,sess_003,/checkout,/products,60
+1005,view,2024-01-15 09:38:00,sess_005,/home,/google.com,12
+1002,purchase,2024-01-15 09:39:00,sess_002,/checkout,/product/1,35
+1006,view,2024-01-15 09:41:00,sess_006,/products,/baidu.com,22
+1004,click,2024-01-15 09:42:00,sess_004,/product/2,/home,18
+1005,purchase,2024-01-15 09:43:00,sess_005,/checkout,/home,50
+1003,view,2024-01-15 09:44:00,sess_007,/home,/bing.com,8
