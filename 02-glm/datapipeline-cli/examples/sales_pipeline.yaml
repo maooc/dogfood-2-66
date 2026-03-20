@@ -1,0 +1,139 @@
+name: sales_data_pipeline
+version: "1.0.0"
+description: "Sales data processing pipeline with cleaning, transformation, aggregation, and export"
+
+variables:
+  data_dir: "./data"
+  output_dir: "./output"
+  log_dir: "./logs"
+  result_dir: "./results"
+
+global_retry:
+  max_retries: 3
+  retry_delay: 1.0
+  exponential_backoff: true
+
+tasks:
+  - id: clean_raw_data
+    name: Clean Raw Sales Data
+    type: clean
+    description: "Remove nulls and duplicates from raw sales data"
+    dependencies: []
+    enabled: true
+    params:
+      input_file: "${data_dir}/raw_sales.json"
+      output_file: "${output_dir}/cleaned_sales.json"
+      remove_nulls: true
+      remove_duplicates: true
+    retry:
+      max_retries: 2
+      retry_delay: 0.5
+
+  - id: transform_sales
+    name: Transform Sales Data
+    type: transform
+    description: "Rename fields and add computed columns"
+    dependencies:
+      - clean_raw_data
+    enabled: true
+    params:
+      input_file: "${output_dir}/cleaned_sales.json"
+      output_file: "${output_dir}/transformed_sales.json"
+      transformations:
+        - type: rename_field
+          from: "product_name"
+          to: "product"
+        - type: rename_field
+          from: "sale_amount"
+          to: "amount"
+        - type: add_field
+          name: "processed_at"
+          value: "2024-01-15"
+        - type: remove_field
+          name: "internal_id"
+
+  - id: aggregate_by_region
+    name: Aggregate Sales by Region
+    type: aggregate
+    description: "Calculate total and average sales by region"
+    dependencies:
+      - transform_sales
+    enabled: true
+    params:
+      input_file: "${output_dir}/transformed_sales.json"
+      output_file: "${output_dir}/region_aggregation.json"
+      group_by:
+        - "region"
+      aggregations:
+        - field: "amount"
+          operation: "sum"
+          as: "total_sales"
+        - field: "amount"
+          operation: "avg"
+          as: "avg_sales"
+        - field: "amount"
+          operation: "count"
+          as: "transaction_count"
+        - field: "amount"
+          operation: "max"
+          as: "max_sale"
+        - field: "amount"
+          operation: "min"
+          as: "min_sale"
+
+  - id: aggregate_by_product
+    name: Aggregate Sales by Product
+    type: aggregate
+    description: "Calculate total sales by product category"
+    dependencies:
+      - transform_sales
+    enabled: true
+    params:
+      input_file: "${output_dir}/transformed_sales.json"
+      output_file: "${output_dir}/product_aggregation.json"
+      group_by:
+        - "product"
+      aggregations:
+        - field: "amount"
+          operation: "sum"
+          as: "total_sales"
+        - field: "amount"
+          operation: "count"
+          as: "units_sold"
+
+  - id: export_region_report
+    name: Export Region Report
+    type: export
+    description: "Export region aggregation to CSV"
+    dependencies:
+      - aggregate_by_region
+    enabled: true
+    params:
+      input_file: "${output_dir}/region_aggregation.json"
+      output_file: "${output_dir}/region_report.csv"
+      format: "csv"
+
+  - id: export_product_report
+    name: Export Product Report
+    type: export
+    description: "Export product aggregation to JSON"
+    dependencies:
+      - aggregate_by_product
+    enabled: true
+    params:
+      input_file: "${output_dir}/product_aggregation.json"
+      output_file: "${output_dir}/product_report.json"
+      format: "json"
+
+  - id: final_summary
+    name: Generate Final Summary
+    type: export
+    description: "Generate final summary report"
+    dependencies:
+      - export_region_report
+      - export_product_report
+    enabled: true
+    params:
+      input_file: "${output_dir}/transformed_sales.json"
+      output_file: "${output_dir}/final_summary.json"
+      format: "json"
