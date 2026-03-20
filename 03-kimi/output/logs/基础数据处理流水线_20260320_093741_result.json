@@ -1,0 +1,46 @@
+{
+  "pipeline_name": "基础数据处理流水线",
+  "status": "success",
+  "start_time": "2026-03-20T09:37:41.573995",
+  "end_time": "2026-03-20T09:37:41.644169",
+  "duration": 0.070174,
+  "task_results": {
+    "加载数据": {
+      "status": "success",
+      "duration": 0.012386,
+      "message": "加载完成: 8 条记录从 ./data/sample_data.csv",
+      "error": null,
+      "retry_attempts": 0
+    },
+    "数据清洗": {
+      "status": "success",
+      "duration": 0.010753,
+      "message": "清洗完成: 4 个操作, 移除 3 行",
+      "error": null,
+      "retry_attempts": 0
+    },
+    "数据转换": {
+      "status": "success",
+      "duration": 0.001462,
+      "message": "转换完成: 3 个转换",
+      "error": null,
+      "retry_attempts": 0
+    },
+    "导出结果": {
+      "status": "success",
+      "duration": 0.007251,
+      "message": "导出完成: 5 条记录到 ./output/cleaned_data.csv",
+      "error": null,
+      "retry_attempts": 0
+    }
+  },
+  "summary": {
+    "total_tasks": 4,
+    "success": 4,
+    "failed": 0,
+    "skipped": 0,
+    "success_rate": "100.0%",
+    "total_rows_processed": 18,
+    "data_files_saved": 3
+  }
+}

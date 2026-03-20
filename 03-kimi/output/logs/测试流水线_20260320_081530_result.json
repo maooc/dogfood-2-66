@@ -1,0 +1,25 @@
+{
+  "pipeline_name": "测试流水线",
+  "status": "failed",
+  "start_time": "2026-03-20T08:15:30.374956",
+  "end_time": "2026-03-20T08:15:45.385004",
+  "duration": 15.010048,
+  "task_results": {
+    "自定义任务": {
+      "status": "failed",
+      "duration": 15.009795,
+      "message": "任务失败，已重试 3 次",
+      "error": "缺少 script 或 function 参数",
+      "retry_attempts": 3
+    }
+  },
+  "summary": {
+    "total_tasks": 1,
+    "success": 0,
+    "failed": 1,
+    "skipped": 0,
+    "success_rate": "0.0%",
+    "total_rows_processed": 0,
+    "data_files_saved": 0
+  }
+}
