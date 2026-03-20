@@ -1,0 +1,20 @@
+[
+  {
+    "event_type": "view",
+    "event_date": "2024-01-15",
+    "event_count": 5,
+    "total_duration": 82.0
+  },
+  {
+    "event_type": "click",
+    "event_date": "2024-01-15",
+    "event_count": 4,
+    "total_duration": 78.0
+  },
+  {
+    "event_type": "purchase",
+    "event_date": "2024-01-15",
+    "event_count": 4,
+    "total_duration": 190.0
+  }
+]
