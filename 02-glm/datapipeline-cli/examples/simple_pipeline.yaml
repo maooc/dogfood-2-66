@@ -1,0 +1,39 @@
+name: simple_pipeline
+version: "1.0.0"
+description: "A simple example pipeline"
+
+output_dir: "./output"
+log_dir: "./logs"
+
+tasks:
+  - id: step1_clean
+    name: Clean Data
+    type: clean
+    params:
+      input_file: "./data/raw_sales.json"
+      output_file: "./output/cleaned.json"
+      remove_nulls: true
+      remove_duplicates: true
+
+  - id: step2_transform
+    name: Transform Data
+    type: transform
+    dependencies:
+      - step1_clean
+    params:
+      input_file: "./output/cleaned.json"
+      output_file: "./output/transformed.json"
+      transformations:
+        - type: add_field
+          name: "processed"
+          value: true
+
+  - id: step3_export
+    name: Export Data
+    type: export
+    dependencies:
+      - step2_transform
+    params:
+      input_file: "./output/transformed.json"
+      output_file: "./output/final.json"
+      format: "json"
