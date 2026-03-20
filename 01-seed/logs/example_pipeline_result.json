@@ -1,0 +1,45 @@
+{
+  "pipeline_name": "用户行为数据分析流水线",
+  "status": "success",
+  "start_time": "2026-03-19T23:50:12.131246",
+  "end_time": "2026-03-19T23:50:18.152025",
+  "duration": 6.020779,
+  "summary": {
+    "total_tasks": 5,
+    "successful": 5,
+    "failed": 0,
+    "skipped": 0,
+    "task_details": [
+      {
+        "name": "数据清洗",
+        "status": "success",
+        "duration": 1.005111,
+        "error": null
+      },
+      {
+        "name": "数据转换",
+        "status": "success",
+        "duration": 2.00519,
+        "error": null
+      },
+      {
+        "name": "用户行为聚合",
+        "status": "success",
+        "duration": 1.005194,
+        "error": null
+      },
+      {
+        "name": "事件类型统计",
+        "status": "success",
+        "duration": 1.004461,
+        "error": null
+      },
+      {
+        "name": "导出分析结果",
+        "status": "success",
+        "duration": 1.000465,
+        "error": null
+      }
+    ]
+  }
+}
