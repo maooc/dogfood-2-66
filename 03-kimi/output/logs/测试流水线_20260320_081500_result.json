@@ -1,0 +1,25 @@
+{
+  "pipeline_name": "测试流水线",
+  "status": "failed",
+  "start_time": "2026-03-20T08:15:00.320267",
+  "end_time": "2026-03-20T08:15:15.336385",
+  "duration": 15.016118,
+  "task_results": {
+    "聚合任务": {
+      "status": "failed",
+      "duration": 15.015937,
+      "message": "任务失败，已重试 3 次",
+      "error": "'NoneType' object has no attribute 'columns'",
+      "retry_attempts": 3
+    }
+  },
+  "summary": {
+    "total_tasks": 1,
+    "success": 0,
+    "failed": 1,
+    "skipped": 0,
+    "success_rate": "0.0%",
+    "total_rows_processed": 0,
+    "data_files_saved": 0
+  }
+}

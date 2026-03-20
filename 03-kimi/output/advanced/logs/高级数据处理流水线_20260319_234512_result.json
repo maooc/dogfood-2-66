@@ -1,0 +1,23 @@
+{
+  "pipeline_name": "高级数据处理流水线",
+  "status": "success",
+  "start_time": "2026-03-19T23:45:12.522676",
+  "end_time": "2026-03-19T23:45:12.522859",
+  "duration": 0.000183,
+  "task_results": {
+    "数据标准化": {
+      "status": "skipped",
+      "duration": 0.0,
+      "message": "依赖未满足",
+      "error": null,
+      "retry_attempts": 0
+    }
+  },
+  "summary": {
+    "total_tasks": 1,
+    "success": 0,
+    "failed": 0,
+    "skipped": 1,
+    "success_rate": "0.0%"
+  }
+}

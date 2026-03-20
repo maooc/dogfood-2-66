@@ -1,0 +1,9 @@
+user_name,email,age,salary,city,is_active
+ 张三  ,zhangsan@example.com,25,5000.50,  北京  ,true
+李四,lisi@test.com,30,6000,上海,false
+王五,wangwu@demo.com,35,7500.75,广州,true
+赵六,zhaoliu@example.com,abc,8000,,true
+  钱七  ,qianqi@test.com,28,invalid,深圳,false
+张三,zhangsan@example.com,25,5000.50,北京,true
+,wuba@demo.com,32,6500,杭州,true
+孙八,,29,7200,成都,false
