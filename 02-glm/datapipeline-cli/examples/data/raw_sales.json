@@ -1,0 +1,115 @@
+[
+  {
+    "internal_id": "INT001",
+    "product_name": "Laptop",
+    "sale_amount": 1200.50,
+    "region": "North",
+    "date": "2024-01-01"
+  },
+  {
+    "internal_id": "INT002",
+    "product_name": "Mouse",
+    "sale_amount": 25.99,
+    "region": "South",
+    "date": "2024-01-02"
+  },
+  {
+    "internal_id": "INT003",
+    "product_name": "Keyboard",
+    "sale_amount": 75.00,
+    "region": "North",
+    "date": "2024-01-03"
+  },
+  {
+    "internal_id": "INT004",
+    "product_name": "Monitor",
+    "sale_amount": 350.00,
+    "region": "East",
+    "date": "2024-01-04"
+  },
+  {
+    "internal_id": "INT005",
+    "product_name": "Laptop",
+    "sale_amount": 1150.00,
+    "region": "West",
+    "date": "2024-01-05"
+  },
+  {
+    "internal_id": "INT006",
+    "product_name": "Mouse",
+    "sale_amount": 29.99,
+    "region": "North",
+    "date": "2024-01-06"
+  },
+  null,
+  {
+    "internal_id": "INT007",
+    "product_name": "Keyboard",
+    "sale_amount": null,
+    "region": "South",
+    "date": "2024-01-07"
+  },
+  {
+    "internal_id": "INT008",
+    "product_name": "Monitor",
+    "sale_amount": 380.00,
+    "region": "East",
+    "date": "2024-01-08"
+  },
+  {
+    "internal_id": "INT003",
+    "product_name": "Keyboard",
+    "sale_amount": 75.00,
+    "region": "North",
+    "date": "2024-01-03"
+  },
+  {
+    "internal_id": "INT009",
+    "product_name": "Laptop",
+    "sale_amount": 1300.00,
+    "region": "West",
+    "date": "2024-01-09"
+  },
+  {
+    "internal_id": "INT010",
+    "product_name": "Mouse",
+    "sale_amount": 22.50,
+    "region": "South",
+    "date": "2024-01-10"
+  },
+  {
+    "internal_id": "INT011",
+    "product_name": "Headphones",
+    "sale_amount": 150.00,
+    "region": "North",
+    "date": "2024-01-11"
+  },
+  {
+    "internal_id": "INT012",
+    "product_name": "Headphones",
+    "sale_amount": 165.00,
+    "region": "East",
+    "date": "2024-01-12"
+  },
+  {
+    "internal_id": "INT013",
+    "product_name": "Webcam",
+    "sale_amount": 85.00,
+    "region": "West",
+    "date": "2024-01-13"
+  },
+  {
+    "internal_id": "INT014",
+    "product_name": "Webcam",
+    "sale_amount": 90.00,
+    "region": "North",
+    "date": "2024-01-14"
+  },
+  {
+    "internal_id": "INT015",
+    "product_name": "Laptop",
+    "sale_amount": 1250.00,
+    "region": "South",
+    "date": "2024-01-15"
+  }
+]
