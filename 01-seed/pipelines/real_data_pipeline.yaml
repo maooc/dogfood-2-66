@@ -1,0 +1,103 @@
+# 真实数据处理流水线配置
+name: "用户行为数据分析流水线"
+version: "2.0.0"
+description: "处理用户行为数据的真实流水线，包含数据清洗、转换、聚合和导出阶段"
+
+variables:
+  input_path: "./data/input"
+  output_path: "./data/output"
+  input_file: "user_behavior.csv"
+
+tasks:
+  - name: "数据清洗"
+    type: "clean"
+    description: "清洗原始用户行为数据，去除重复和无效数据"
+    parameters:
+      input_file: "${input_path}/${input_file}"
+      output_file: "${output_path}/cleaned_user_behavior.csv"
+      remove_duplicates: true
+      drop_null_columns: ["user_id", "event_type"]
+      filter: "row['user_id'].strip() != ''"
+      min_records: 5
+    retry_count: 3
+    retry_delay: 5
+    timeout: 300
+
+  - name: "数据转换"
+    type: "transform"
+    description: "将清洗后的数据转换为分析所需的格式"
+    dependencies: ["数据清洗"]
+    parameters:
+      output_file: "${output_path}/transformed_user_behavior.csv"
+      mappings:
+        - source: "event_time"
+          target: "event_date"
+          transform: "to_date"
+        - source: "user_id"
+          target: "user_hash"
+          transform: "md5"
+        - source: "duration"
+          target: "duration_seconds"
+          transform: "int"
+      add_columns:
+        - name: "processing_time"
+          value: "current_timestamp"
+      filter: "int(row.get('duration', 0)) > 0"
+    retry_count: 2
+    retry_delay: 10
+
+  - name: "用户行为聚合"
+    type: "aggregate"
+    description: "按用户和日期聚合行为数据"
+    dependencies: ["数据转换"]
+    parameters:
+      output_file: "${output_path}/user_behavior_agg.csv"
+      group_by: ["user_hash", "event_date"]
+      aggregations:
+        - column: "event_type"
+          function: "count"
+          alias: "total_events"
+        - column: "session_id"
+          function: "count_distinct"
+          alias: "session_count"
+        - column: "duration_seconds"
+          function: "sum"
+          alias: "total_duration"
+        - column: "duration_seconds"
+          function: "avg"
+          alias: "avg_duration"
+      sort_by: ["event_date", "total_events"]
+      sort_order: ["asc", "desc"]
+    retry_count: 2
+    retry_delay: 5
+
+  - name: "事件类型统计"
+    type: "aggregate"
+    description: "统计各事件类型的发生次数"
+    dependencies: ["数据转换"]
+    parameters:
+      output_file: "${output_path}/event_type_stats.csv"
+      group_by: ["event_type", "event_date"]
+      aggregations:
+        - column: "*"
+          function: "count"
+          alias: "event_count"
+        - column: "duration_seconds"
+          function: "sum"
+          alias: "total_duration"
+      sort_by: ["event_date", "event_count"]
+      sort_order: ["asc", "desc"]
+    retry_count: 2
+    retry_delay: 5
+
+  - name: "导出分析结果"
+    type: "export"
+    description: "将分析结果导出到指定位置"
+    dependencies: ["用户行为聚合", "事件类型统计"]
+    parameters:
+      output_path: "${output_path}/final_results"
+      filename: "analysis_results"
+      formats: ["csv", "json"]
+    retry_count: 3
+    retry_delay: 10
+    timeout: 600

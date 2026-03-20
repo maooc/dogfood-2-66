@@ -1,0 +1,27 @@
+[project]
+name = "datapipeline-cli"
+version = "0.1.0"
+description = "数据处理流水线命令行工具"
+authors = [
+    {name = "CLI Generator"}
+]
+requires-python = "^3.10"
+dependencies = [
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "tenacity>=8.0.0"
+]
+
+[project.scripts]
+datapipeline-cli = "datapipeline_cli.cli:cli"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.2,<10.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)"
+]

@@ -1,0 +1,127 @@
+{
+  "pipeline_name": "示例数据处理流水线",
+  "status": "success",
+  "start_time": "2026-03-20T09:12:21.336329",
+  "end_time": "2026-03-20T09:12:21.337465",
+  "duration": 0.001136,
+  "summary": {
+    "total_tasks": 4,
+    "successful": 4,
+    "failed": 0,
+    "skipped": 0,
+    "task_details": [
+      {
+        "name": "数据清洗",
+        "status": "success",
+        "duration": 0.000522,
+        "attempt": 1,
+        "error": null,
+        "output": {
+          "input_file": "sample_data.csv",
+          "records_loaded": 6,
+          "removed_duplicates": 0,
+          "dropped_null_rows": 0,
+          "filtered_rows": 0,
+          "output_file": "output/cleaned_data.csv",
+          "final_records": 6,
+          "columns": [
+            "name",
+            "age",
+            "score",
+            "city"
+          ]
+        }
+      },
+      {
+        "name": "数据转换",
+        "status": "success",
+        "duration": 0.000147,
+        "attempt": 1,
+        "error": null,
+        "output": {
+          "initial_records": 6,
+          "transformations_applied": 0,
+          "columns_added": 0,
+          "columns_transformed": 0,
+          "output_file": "output/transformed_data.csv",
+          "final_records": 6,
+          "sample_data": [
+            {
+              "name": "Alice",
+              "age": "25",
+              "score": "90",
+              "city": "Beijing"
+            },
+            {
+              "name": "Bob",
+              "age": "30",
+              "score": "85",
+              "city": "Shanghai"
+            },
+            {
+              "name": "Charlie",
+              "age": "35",
+              "score": "95",
+              "city": "Beijing"
+            }
+          ]
+        }
+      },
+      {
+        "name": "数据聚合",
+        "status": "success",
+        "duration": 0.000271,
+        "attempt": 1,
+        "error": null,
+        "output": {
+          "initial_records": 6,
+          "aggregated_groups": 3,
+          "aggregations_performed": 3,
+          "group_by_columns": [
+            "city"
+          ],
+          "output_file": "output/aggregated_data.json",
+          "final_records": 3,
+          "sample_data": [
+            {
+              "city": "Beijing",
+              "avg_age": 27.333333333333332,
+              "avg_score": 92.33333333333333,
+              "total_count": 3
+            },
+            {
+              "city": "Shanghai",
+              "avg_age": 29.0,
+              "avg_score": 86.5,
+              "total_count": 2
+            },
+            {
+              "city": "Guangzhou",
+              "avg_age": 33.0,
+              "avg_score": 87.0,
+              "total_count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "数据导出",
+        "status": "success",
+        "duration": 0.000135,
+        "attempt": 1,
+        "error": null,
+        "output": {
+          "records_exported": 3,
+          "output_path": "./output",
+          "formats": [
+            "csv"
+          ],
+          "files": [
+            "output/final_result.json"
+          ],
+          "files_written": 1
+        }
+      }
+    ]
+  }
+}

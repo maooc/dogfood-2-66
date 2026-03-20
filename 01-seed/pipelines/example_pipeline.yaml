@@ -1,0 +1,85 @@
+# 示例数据处理流水线配置
+name: "用户行为数据分析流水线"
+version: "1.0.0"
+description: "处理用户行为数据的示例流水线，包含数据清洗、转换、聚合和导出阶段"
+
+variables:
+  input_path: "./data/input"
+  output_path: "./data/output"
+  max_records: 10000
+
+tasks:
+  - name: "数据清洗"
+    type: "clean"
+    description: "清洗原始用户行为数据，去除重复和无效数据"
+    parameters:
+      input_file: "${input_path}/user_behavior.csv"
+      remove_duplicates: true
+      validate_schema: true
+      drop_null_columns: ["user_id", "event_type"]
+      min_records: 100
+    retry_count: 3
+    retry_delay: 5
+
+  - name: "数据转换"
+    type: "transform"
+    description: "将清洗后的数据转换为分析所需的格式"
+    dependencies: ["数据清洗"]
+    parameters:
+      mappings:
+        - source: "event_time"
+          target: "event_date"
+          transform: "to_date"
+        - source: "user_id"
+          target: "user_hash"
+          transform: "md5"
+      add_columns:
+        - name: "processing_time"
+          value: "current_timestamp"
+      filter: "event_type IS NOT NULL"
+    retry_count: 2
+    retry_delay: 10
+
+  - name: "用户行为聚合"
+    type: "aggregate"
+    description: "按用户和日期聚合行为数据"
+    dependencies: ["数据转换"]
+    parameters:
+      group_by: ["user_hash", "event_date"]
+      aggregations:
+        - column: "event_type"
+          function: "count"
+          alias: "total_events"
+        - column: "session_id"
+          function: "count_distinct"
+          alias: "session_count"
+      sort_by: ["event_date", "total_events"]
+      sort_order: ["asc", "desc"]
+    retry_count: 2
+    retry_delay: 5
+
+  - name: "事件类型统计"
+    type: "aggregate"
+    description: "统计各事件类型的发生次数"
+    dependencies: ["数据转换"]
+    parameters:
+      group_by: ["event_type", "event_date"]
+      aggregations:
+        - column: "*"
+          function: "count"
+          alias: "event_count"
+    retry_count: 2
+    retry_delay: 5
+
+  - name: "导出分析结果"
+    type: "export"
+    description: "将分析结果导出到指定位置"
+    dependencies: ["用户行为聚合", "事件类型统计"]
+    parameters:
+      output_path: "${output_path}/analysis_results"
+      formats: ["csv", "json"]
+      compression: "gzip"
+      partition_by: ["event_date"]
+    retry_count: 3
+    retry_delay: 10
+    timeout: 600

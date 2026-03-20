@@ -1,0 +1,47 @@
+{
+  "pipeline_name": "示例数据处理流水线",
+  "status": "failed",
+  "start_time": "2026-03-20T00:11:34.818401",
+  "end_time": "2026-03-20T00:11:54.849912",
+  "duration": 20.031511,
+  "summary": {
+    "total_tasks": 4,
+    "successful": 0,
+    "failed": 2,
+    "skipped": 2,
+    "task_details": [
+      {
+        "name": "数据清洗",
+        "status": "failed",
+        "duration": 10.020356,
+        "attempt": 3,
+        "error": "'bool' object is not iterable",
+        "output": {}
+      },
+      {
+        "name": "数据转换",
+        "status": "skipped",
+        "duration": 0.0,
+        "attempt": 1,
+        "error": "依赖任务 数据清洗 失败",
+        "output": {}
+      },
+      {
+        "name": "数据聚合",
+        "status": "failed",
+        "duration": 10.011091,
+        "attempt": 3,
+        "error": "未找到输入数据，请指定 input_file、input_data 或确保依赖任务已执行",
+        "output": {}
+      },
+      {
+        "name": "数据导出",
+        "status": "skipped",
+        "duration": 0.0,
+        "attempt": 1,
+        "error": "依赖任务 数据聚合 失败",
+        "output": {}
+      }
+    ]
+  }
+}

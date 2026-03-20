@@ -1,0 +1,70 @@
+name: 示例数据处理流水线
+version: 1.0.0
+description: 从CSV加载数据，进行清洗、转换、聚合和导出的完整数据处理流程
+variables:
+  input_file: sample_data.csv
+  output_dir: output
+  encoding: utf-8
+
+tasks:
+  - name: 数据清洗
+    type: clean
+    description: 加载并清洗原始数据
+    enabled: true
+    parameters:
+      input_file: ${input_file}
+      encoding: ${encoding}
+      drop_null_columns: true
+      remove_duplicates: true
+      output_file: ${output_dir}/cleaned_data.csv
+
+  - name: 数据转换
+    type: transform
+    description: 转换数据格式和添加计算列
+    enabled: true
+    dependencies:
+      - 数据清洗
+    parameters:
+      input_data: 数据清洗
+      output_file: ${output_dir}/transformed_data.csv
+      transformations:
+        - column: age
+          type: int
+        - column: score
+          type: float
+      add_columns:
+        - name: score_level
+          expression: "score > 90 ? '优秀' : (score > 80 ? '良好' : '一般')"
+
+  - name: 数据聚合
+    type: aggregate
+    description: 按城市聚合统计数据
+    enabled: true
+    dependencies:
+      - 数据转换
+    parameters:
+      input_data: 数据转换
+      output_file: ${output_dir}/aggregated_data.json
+      group_by:
+        - city
+      aggregations:
+        - column: age
+          function: avg
+          alias: avg_age
+        - column: score
+          function: avg
+          alias: avg_score
+        - column: name
+          function: count
+          alias: total_count
+
+  - name: 数据导出
+    type: export
+    description: 导出最终结果
+    enabled: true
+    dependencies:
+      - 数据聚合
+    parameters:
+      input_data: 数据聚合
+      output_file: ${output_dir}/final_result.json
+      format: json
