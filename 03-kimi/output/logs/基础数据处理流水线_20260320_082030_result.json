@@ -1,0 +1,25 @@
+{
+  "pipeline_name": "基础数据处理流水线",
+  "status": "success",
+  "start_time": "2026-03-20T08:20:30.841451",
+  "end_time": "2026-03-20T08:20:30.841567",
+  "duration": 0.000116,
+  "task_results": {
+    "数据清洗": {
+      "status": "skipped",
+      "duration": 0.0,
+      "message": "依赖未满足",
+      "error": null,
+      "retry_attempts": 0
+    }
+  },
+  "summary": {
+    "total_tasks": 1,
+    "success": 0,
+    "failed": 0,
+    "skipped": 1,
+    "success_rate": "0.0%",
+    "total_rows_processed": 18,
+    "data_files_saved": 3
+  }
+}

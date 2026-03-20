@@ -1,0 +1,127 @@
+name: 高级数据处理流水线
+version: "2.0"
+description: 包含完整数据流程的高级示例 - 真实数据处理
+
+log_level: DEBUG
+output_dir: ./output/advanced
+
+global_params:
+  source_file: ./data/sales_data.csv
+  temp_dir: ./temp
+
+tasks:
+  - name: 加载销售数据
+    type: load
+    description: 加载原始销售数据
+    params:
+      source: ./data/sales_data.csv
+      format: csv
+
+  - name: 清洗销售数据
+    type: clean
+    description: 清洗销售数据
+    depends_on:
+      - 加载销售数据
+    retry_count: 2
+    params:
+      operations:
+        - type: remove_nulls
+          subset: [order_id, amount]
+        - type: remove_duplicates
+          subset: [order_id]
+        - type: fill_nulls
+          column: category
+          value: "Unknown"
+        - type: trim_whitespace
+          columns: [customer_name, product_name]
+
+  - name: 转换销售数据
+    type: transform
+    description: 转换数据格式
+    depends_on:
+      - 清洗销售数据
+    params:
+      transformations:
+        - type: cast_type
+          column: order_date
+          dtype: datetime
+        - type: cast_type
+          column: amount
+          dtype: float
+        - type: cast_type
+          column: quantity
+          dtype: int
+        - type: add_column
+          column: total_amount
+          expression: "amount * quantity"
+        - type: filter_rows
+          condition: "amount > 0"
+
+  - name: 按地区聚合
+    type: aggregate
+    description: 按地区统计销售数据
+    depends_on:
+      - 转换销售数据
+    params:
+      group_by:
+        - region
+        - category
+      aggregations:
+        - column: amount
+          function: sum
+          alias: total_sales
+        - column: order_id
+          function: count
+          alias: order_count
+        - column: amount
+          function: mean
+          alias: avg_order_value
+
+  - name: 按时间聚合
+    type: aggregate
+    description: 按月统计销售数据
+    depends_on:
+      - 转换销售数据
+    params:
+      group_by:
+        - order_month
+      aggregations:
+        - column: amount
+          function: sum
+          alias: monthly_revenue
+        - column: order_id
+          function: count
+          alias: monthly_orders
+
+  - name: 导出地区报表
+    type: export
+    description: 导出地区聚合报表
+    depends_on:
+      - 按地区聚合
+    params:
+      destination: local
+      format: csv
+      path: ./output/advanced/region_report.csv
+
+  - name: 导出时间报表
+    type: export
+    description: 导出月度报表
+    depends_on:
+      - 按时间聚合
+    params:
+      destination: local
+      format: json
+      path: ./output/advanced/monthly_report.json
+      orient: records
+
+  - name: 导出到 SQLite
+    type: export
+    description: 导出到 SQLite 数据库
+    depends_on:
+      - 按地区聚合
+      - 按时间聚合
+    params:
+      destination: local
+      format: sqlite
+      path: ./output/advanced/sales_summary.db
+      table: sales_summary

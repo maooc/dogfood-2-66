@@ -1,0 +1,6 @@
+name,email,age,salary,city,is_active,status
+张三,zhangsan@example.com,25,5000.5,北京,True,processed
+李四,lisi@test.com,30,6000.0,上海,False,processed
+王五,wangwu@demo.com,35,7500.75,广州,True,processed
+赵六,zhaoliu@example.com,abc,8000.0,,True,processed
+钱七,qianqi@test.com,28,0.0,深圳,False,processed

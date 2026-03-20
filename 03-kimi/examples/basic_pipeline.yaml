@@ -1,0 +1,66 @@
+name: 基础数据处理流水线
+version: "1.0"
+description: 基础数据清洗和导出示例 - 真实数据处理
+
+log_level: INFO
+output_dir: ./output
+
+global_params:
+  source_file: ./data/sample_data.csv
+
+tasks:
+  - name: 加载数据
+    type: load
+    description: 从 CSV 文件加载原始数据
+    params:
+      source: ./data/sample_data.csv
+      format: csv
+
+  - name: 数据清洗
+    type: clean
+    description: 清洗原始数据，移除空值和重复项
+    depends_on:
+      - 加载数据
+    retry_count: 2
+    params:
+      operations:
+        - type: remove_nulls
+          subset: [user_name, email]
+          how: any
+        - type: remove_duplicates
+          subset: [email]
+          keep: first
+        - type: trim_whitespace
+          columns: [user_name, email, city]
+        - type: replace_values
+          column: salary
+          old_value: invalid
+          new_value: "0"
+
+  - name: 数据转换
+    type: transform
+    description: 转换数据格式和列名
+    depends_on:
+      - 数据清洗
+    params:
+      transformations:
+        - type: cast_type
+          column: salary
+          dtype: float
+        - type: rename_column
+          old_name: user_name
+          new_name: name
+        - type: add_column
+          column: status
+          value: "processed"
+
+  - name: 导出结果
+    type: export
+    description: 导出处理结果到 CSV
+    depends_on:
+      - 数据转换
+    params:
+      destination: local
+      format: csv
+      path: ./output/cleaned_data.csv
+      index: false

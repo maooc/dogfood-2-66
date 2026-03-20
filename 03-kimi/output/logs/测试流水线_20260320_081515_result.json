@@ -1,0 +1,25 @@
+{
+  "pipeline_name": "测试流水线",
+  "status": "failed",
+  "start_time": "2026-03-20T08:15:15.355293",
+  "end_time": "2026-03-20T08:15:30.371369",
+  "duration": 15.016076,
+  "task_results": {
+    "导出任务": {
+      "status": "failed",
+      "duration": 15.01589,
+      "message": "任务失败，已重试 3 次",
+      "error": "写入文件失败 output/test.csv: 'NoneType' object has no attribute 'to_csv'",
+      "retry_attempts": 3
+    }
+  },
+  "summary": {
+    "total_tasks": 1,
+    "success": 0,
+    "failed": 1,
+    "skipped": 0,
+    "success_rate": "0.0%",
+    "total_rows_processed": 0,
+    "data_files_saved": 0
+  }
+}
